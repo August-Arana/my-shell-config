@@ -1,5 +1,12 @@
 
 # ~/.zshrc
+# Ctrl + Left / Right para mover por palabras
+bindkey '^[[1;5D' backward-word
+bindkey '^[[1;5C' forward-word
+
+# Variantes que algunos terminals/tmux envían
+bindkey '^[[5D' backward-word
+bindkey '^[[5C' forward-word
 
 # ---------- HISTORIAL ----------
 HISTSIZE=10000
@@ -24,10 +31,6 @@ compinit
 
 # ---------- PLUGINS ----------
 source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-
-# ---------- PROMPT (temporal simple) ----------
-PROMPT='%n@%m:%~ %# '
-. "$HOME/.local/bin/env"
 
 eval "$(starship init zsh)"
 source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
