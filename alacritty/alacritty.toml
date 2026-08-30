@@ -2,7 +2,7 @@
 TERM = "xterm-256color"
 
 [window]
-padding = { x = 10, y = 10 }
+padding = { x = 0, y = 0 }
 opacity = 1.0
 startup_mode = "Fullscreen"
 
@@ -41,3 +41,8 @@ glyph_offset = { x = 0, y = 0 }
 [cursor]
 style = "Block"
 unfocused_hollow = true
+
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"
