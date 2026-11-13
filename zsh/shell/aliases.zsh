@@ -9,9 +9,11 @@ alias la='ls -A'
 alias l='ls -CF'
 alias nv='nvim'
 alias init='cd ~/.config/nvim/; nv init.lua'
-alias imux='cd ~/.config/my-tmux-conf/; nv tmux.conf'
+alias imux='cd ~/.config/my-tmux-conf/; nv .tmux.conf'
 alias bashe='cd ~; nv .bashrc'
 alias shl='nv /home/august/dotfiles/'
+alias nv2="NVIM_APPNAME=nvim-youtube nvim"
+alias nv3="NVIM_APPNAME=nvim-sandbox nvim"
 
 # Add an "alert" alias for long running commands.  Use like so:
 #   sleep 10; alert
