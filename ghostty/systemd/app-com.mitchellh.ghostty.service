@@ -1,0 +1,18 @@
+# Ghostty residente en segundo plano: arranca al iniciar sesión sin abrir
+# ventana, así Ctrl+Alt+T (ghostty +new-window) abre una ventana al instante.
+# Basado en el unit que trae el snap, con la ruta absoluta de /snap/bin.
+# Recargar config:  systemctl --user reload app-com.mitchellh.ghostty
+[Unit]
+Description=Ghostty
+After=graphical-session.target
+After=dbus.socket
+Requires=dbus.socket
+
+[Service]
+Type=notify-reload
+ReloadSignal=SIGUSR2
+BusName=com.mitchellh.ghostty
+ExecStart=/snap/bin/ghostty --gtk-single-instance=true --initial-window=false
+
+[Install]
+WantedBy=graphical-session.target

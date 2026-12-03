@@ -1,0 +1,6 @@
+# Activación por D-Bus: si Ghostty no está corriendo, `ghostty +new-window`
+# lo levanta a través del servicio de systemd.
+[D-BUS Service]
+Name=com.mitchellh.ghostty
+SystemdService=app-com.mitchellh.ghostty.service
+Exec=/snap/bin/ghostty --gtk-single-instance=true --initial-window=false

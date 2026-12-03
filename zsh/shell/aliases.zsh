@@ -14,6 +14,8 @@ alias bashe='cd ~; nv .bashrc'
 alias shl='nv /home/august/dotfiles/'
 alias nv2="NVIM_APPNAME=nvim-youtube nvim"
 alias nv3="NVIM_APPNAME=nvim-sandbox nvim"
+# Ghostty corre como servicio: aplicar cambios de ~/.config/ghostty/config
+alias ghostty-reload='systemctl --user reload app-com.mitchellh.ghostty'
 
 # Add an "alert" alias for long running commands.  Use like so:
 #   sleep 10; alert
