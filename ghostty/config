@@ -36,7 +36,7 @@ palette = 15=#a6adc8
 
 # --- Fuente ------------------------------------------------------------------
 font-family = JetBrainsMono Nerd Font
-font-size = 7
+font-size = 12
 # offset = { x = 0, y = 1 } en Alacritty → +1px de alto de celda
 adjust-cell-height = 1
 # Alacritty no dibuja ligaduras; las apago para que el texto se vea igual
