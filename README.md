@@ -24,7 +24,14 @@ Pasé de Alacritty a Ghostty porque soporta el protocolo de imágenes de kitty:
 Neovim puede mostrar imágenes y PDFs (Snacks.image) también dentro de tmux.
 Alacritty queda instalado y configurado como respaldo.
 
-**Instalación:** `sudo snap install ghostty --classic` (lo hace `install.sh`).
+**Instalación:** paquete `.deb` nativo de
+[mkasberg/ghostty-ubuntu](https://github.com/mkasberg/ghostty-ubuntu) en
+`/usr/bin/ghostty` (lo hace `install.sh`, verificando el sha256). **No usar el
+snap:** trae su propio Mesa, no ve el driver NVIDIA del sistema y dibuja por
+software (`llvmpipe`, un hilo por núcleo), así que cada redibujado (mover el
+cursor en Neovim, animaciones) dispara los 8 núcleos. Para comprobar que usa la
+GPU: no debe haber hilos `llvmpipe-*` en `/proc/$(pgrep -x ghostty)/task/*/comm`
+y `nvidia-smi` debe listar el proceso `ghostty`.
 
 **Config espejo de Alacritty** (`ghostty/config`): mismos colores (Catppuccin
 Mocha), fuente (JetBrainsMono Nerd Font 14, +1px de alto de línea), padding 0,
@@ -41,7 +48,7 @@ Decisiones para que se comporte igual que Alacritty:
   copiado, y la integración con zsh no cambia el cursor.
 
 **Ghostty residente (abre al instante):** arrancar Ghostty en frío tarda ~1 s
-(snap + GTK4 + OpenGL). Por eso corre como servicio de usuario:
+(GTK4 + OpenGL). Por eso corre como servicio de usuario:
 
 - `app-com.mitchellh.ghostty.service` lo arranca con la sesión gráfica, sin
   ventana (`--initial-window=false`, una sola instancia).
@@ -49,7 +56,7 @@ Decisiones para que se comporte igual que Alacritty:
   proceso.
 - El archivo D-Bus permite que, si no está corriendo, se levante solo al pedir
   una ventana.
-- Atajo de GNOME `Ctrl+Alt+T` → `/snap/bin/ghostty +new-window` (lo configura
+- Atajo de GNOME `Ctrl+Alt+T` → `/usr/bin/ghostty +new-window` (lo configura
   `install.sh`, reutilizando la entrada que tuviera `Ctrl+Alt+T`).
 
 Contras: ~100-150 MB de RAM siempre ocupados, y todas las ventanas viven en un
