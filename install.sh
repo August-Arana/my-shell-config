@@ -52,7 +52,8 @@ set_terminal_shortcut() {
   local list path="" p
   list=$(gsettings get "$schema" custom-keybindings)
   for p in $(tr -d "[],'" <<<"${list#@as }"); do
-    if [[ $(gsettings get "$schema.custom-keybinding:$p" binding) == "'<Control><Alt>t'" ]]; then
+    # <Primary> y <Control> son la misma tecla para GNOME.
+    if [[ $(gsettings get "$schema.custom-keybinding:$p" binding) =~ ^\'\<(Control|Primary)\>\<Alt\>[tT]\'$ ]]; then
       path=$p
     fi
   done
